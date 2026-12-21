@@ -605,6 +605,7 @@ internal fun BehaviourScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     val hasUsage = rememberPermission { UsageRepository.hasPermission(context) }
 
+    val stops = GumshoosConfig.NEW_UPDATED_WINDOW_STOPS
     SettingsScaffold(title = "Behaviour", onBack = onBack) {
         UsageSourcePicker(hasUsage = hasUsage)
 
@@ -614,15 +615,18 @@ internal fun BehaviourScreen(onBack: () -> Unit) {
         ) {
             SettingsSliderRow(
                 label = "Show for",
-                // The slider stops on 3, 6, 9 and 12 only; a value saved by an older build can sit
-                // outside that, so snap it in rather than showing the thumb pinned at an end.
-                value = GumshoosConfig.newUpdatedWindowHours.toInt().coerceIn(3, 12),
-                min = 3,
-                max = 12,
-                step = 3,
-                valueText = { "$it hours" },
+                // The stops are uneven (3h steps, then 1 and 3 days), so the slider runs over
+                // indices into the list. A value saved by an older build can sit between stops;
+                // snap it to the nearest so the thumb is never pinned at an end.
+                value = stops.indices.minByOrNull {
+                    kotlin.math.abs(stops[it] - GumshoosConfig.newUpdatedWindowHours)
+                } ?: 0,
+                min = 0,
+                max = stops.lastIndex,
+                step = 1,
+                valueText = { GumshoosConfig.describeWindowHours(stops[it]) },
                 onValue = {
-                    GumshoosConfig.setNewUpdatedWindowHours(context, it.toLong())
+                    GumshoosConfig.setNewUpdatedWindowHours(context, stops[it].toLong())
                 },
             )
         }

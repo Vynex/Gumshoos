@@ -146,7 +146,7 @@ private fun behaviourSummary(hasUsage: Boolean): String {
         hasUsage -> "Ordered by system usage"
         else -> "Alphabetical"
     }
-    return "$ordering · new apps within ${GumshoosConfig.newUpdatedWindowHours}h"
+    return "$ordering · new apps within ${GumshoosConfig.describeWindowHours(GumshoosConfig.newUpdatedWindowHours.toInt())}"
 }
 
 /** Answers and providers carry live counts; matching and contacts sit behind the same row. */

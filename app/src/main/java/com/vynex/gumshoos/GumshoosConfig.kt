@@ -116,7 +116,17 @@ object GumshoosConfig {
     private const val KEY_ICON_SIZE = "overlay_icon_size"
     private const val KEY_LABEL_SIZE = "overlay_label_size"
 
-    const val DEFAULT_NEW_UPDATED_WINDOW_HOURS = 12L
+    const val DEFAULT_NEW_UPDATED_WINDOW_HOURS = 24L
+
+    /** The stops on the New tab's "Show for" slider, in hours. */
+    val NEW_UPDATED_WINDOW_STOPS = listOf(3, 6, 12, 24, 72)
+
+    /** "6 hours", "1 day", "3 days" — whole days read better than 24 or 72 hours. */
+    fun describeWindowHours(hours: Int): String = when {
+        hours >= 24 && hours % 24 == 0 ->
+            (hours / 24).let { if (it == 1) "1 day" else "$it days" }
+        else -> "$hours hours"
+    }
 
     /**
      * Whether losing window focus dismisses the overlay. On by default: without it the card is left

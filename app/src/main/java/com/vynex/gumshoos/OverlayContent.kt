@@ -1496,7 +1496,7 @@ private fun SearchUsingRow(onPick: (SearchProvider) -> Unit) {
 private fun emptyMessageFor(tab: SearchTab): String = when {
     !AppRepository.loaded -> "Loading apps…"
     tab == SearchTab.NEW_UPDATED ->
-        "Nothing installed or updated in the last ${GumshoosConfig.newUpdatedWindowHours}h"
+        "Nothing installed or updated in the last ${GumshoosConfig.describeWindowHours(GumshoosConfig.newUpdatedWindowHours.toInt())}"
     else -> "No matches"
 }
 
