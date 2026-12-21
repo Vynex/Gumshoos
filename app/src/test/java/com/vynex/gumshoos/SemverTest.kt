@@ -22,6 +22,11 @@ class SemverTest {
         assertEquals(Semver(1, 1, 0), parse("V1.1.0"))
     }
 
+    @Test fun `strips a leading namespace like release slash`() {
+        assertEquals(Semver(1, 5, 0), parse("release/1.5.0"))
+        assertEquals(Semver(1, 5, 0, listOf("rc", "1")), parse("release/v1.5.0-rc.1"))
+    }
+
     @Test fun `missing minor and patch read as zero`() {
         assertEquals(Semver(2, 0, 0), parse("v2"))
         assertEquals(Semver(2, 3, 0), parse("2.3"))

@@ -10,6 +10,7 @@ package com.vynex.gumshoos
  * only parses and compares.
  *
  * Parsing is deliberately lenient about the *shape* and strict about the *result*: a leading `v`,
+ * a leading `word/` namespace (this repo tags `release/1.5.0`),
  * a missing minor or patch, and a `+build` suffix are all accepted, but anything that does not
  * reduce to three integers and a well-formed prerelease returns null rather than a guess. A tag we
  * cannot read is treated as "no update" upstream, the same fail-safe the rest of the app uses on an
@@ -52,9 +53,9 @@ data class Semver(
     }
 
     companion object {
-        // v?  major  [.minor]  [.patch]  [-prerelease]  [+build]
+        // [word/]  v?  major  [.minor]  [.patch]  [-prerelease]  [+build]
         private val PATTERN =
-            Regex("""^[vV]?(\d+)(?:\.(\d+))?(?:\.(\d+))?(?:-([0-9A-Za-z.\-]+))?(?:\+[0-9A-Za-z.\-]+)?$""")
+            Regex("""^(?:[A-Za-z][A-Za-z0-9._-]*/)?[vV]?(\d+)(?:\.(\d+))?(?:\.(\d+))?(?:-([0-9A-Za-z.\-]+))?(?:\+[0-9A-Za-z.\-]+)?$""")
 
         /**
          * The [Semver] a tag names, or null if it is not one we can compare.

@@ -24,8 +24,8 @@ import java.util.concurrent.TimeUnit
  */
 object UpdateChecker {
 
-    private const val OWNER = "vynex"
-    private const val REPO = "gumshoos"
+    private const val OWNER = "Vynex"
+    private const val REPO = "Gumshoos"
 
     /** Who the card credits, kept here so the string lives beside the repo it points at. */
     const val AUTHOR = "Kushagra Shukla"
