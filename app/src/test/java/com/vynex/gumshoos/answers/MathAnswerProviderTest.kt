@@ -123,4 +123,54 @@ class MathAnswerProviderTest {
         assertEquals("2+2 =", answer.detail)
         assertEquals("4", answer.copyText)
     }
+
+    // --- proportions -----------------------------------------------------------------------------
+
+    @Test
+    fun `solves a proportion with a trailing x`() = assertEquals("424.8", result("100:236::180:x"))
+
+    @Test
+    fun `solves a proportion with the unknown left off`() =
+        assertEquals("424.8", result("100:236::180:"))
+
+    @Test
+    fun `proportion tolerates spaces, a question mark and a capital X`() {
+        assertEquals("424.8", result("100 : 236 :: 180 : ?"))
+        assertEquals("424.8", result("100:236::180:X"))
+    }
+
+    @Test
+    fun `proportion takes decimals and negatives`() {
+        assertEquals("3", result("0.5:1::1.5:x"))
+        assertEquals("-6", result("2:3::-4:x"))
+    }
+
+    @Test
+    fun `the unknown can sit in any position`() {
+        assertEquals("2", result("1:x::2:4"))
+        assertEquals("2", result("x:4::1:2"))
+        assertEquals("2", result("1:4::x:8"))
+        assertEquals("424.8", result("100:236::180:x"))
+    }
+
+    @Test
+    fun `an unknown in the middle echoes the query with x where it was typed`() =
+        assertEquals("1 : x :: 2 : 4 =", AnswerProviders.answerFor("1:x::2:4", india)?.detail)
+
+    @Test
+    fun `needs exactly one unknown`() {
+        assertNull(result("x:x::2:4"))
+        assertNull(result("1:2::3:4"))
+        assertNull(result("x:2::3:"))
+    }
+
+    @Test
+    fun `a zero first term has no answer`() = assertNull(result("0:5::3:x"))
+
+    @Test
+    fun `a lone ratio is not a proportion`() {
+        assertNull(result("100:236"))
+        assertNull(result("100:236::180"))
+        assertNull(result("100:236::180:y"))
+    }
 }

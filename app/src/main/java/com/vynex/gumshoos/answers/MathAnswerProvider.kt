@@ -19,6 +19,9 @@ import kotlin.math.tan
  * exactly specifiable in tests, and pulling in an expression evaluator for this would be
  * disproportionate.
  *
+ * A proportion is also understood, in the classic ratio notation: `100:236::180:x` reads "100 is to
+ * 236 as 180 is to x", and answers 236 × 180 / 100. The trailing `x` (or `?`) is optional.
+ *
  * `%` means percent, not modulo — in a launcher "50 + 10%" is far commoner than a remainder.
  * Modulo is available as `mod`.
  */
@@ -35,6 +38,11 @@ object MathAnswerProvider : AnswerProvider {
         val input = query.removePrefix("=").trim()
         if (input.isEmpty()) return null
 
+        proportion(input)?.let { (value, shown) ->
+            val formatted = AnswerFormat.number(value, context.locale)
+            return Answer(id, formatted, "$shown =", formatted)
+        }
+
         // Needs a digit and some evidence of arithmetic. Without the digit test, "cos" alone would
         // be claimed; without the operator test, every number would be.
         if (input.none { it.isDigit() }) return null
@@ -50,6 +58,38 @@ object MathAnswerProvider : AnswerProvider {
             detail = "${input.trim()} =",
             copyText = formatted,
         )
+    }
+
+    // a : b :: c : d with exactly one term unknown, written x or ?. The `::` is what makes this
+    // unambiguous — a lone `a:b` is a time or a ratio and is nobody's proportion. The last term
+    // may also be left off entirely: `100:236::180:` is `100:236::180:x`.
+    private const val TERM = """-?\d+(?:\.\d+)?|[xX?]"""
+    private val PROPORTION = Regex(
+        """^($TERM)\s*:\s*($TERM)\s*::\s*($TERM)\s*:\s*($TERM)?$""",
+    )
+
+    /** The solved unknown and the query as it should be echoed, or null if this isn't one. */
+    private fun proportion(input: String): Pair<Double, String>? {
+        val g = PROPORTION.matchEntire(input)?.groupValues ?: return null
+        val terms = listOf(g[1], g[2], g[3], g[4].ifEmpty { "x" })
+        val unknown = terms.indices.filter { terms[it].first() in "xX?" }
+        if (unknown.size != 1) return null
+
+        val (a, b, c, d) = terms.map { it.toDoubleOrNull() }
+        // a/b = c/d, so each unknown is a product of the two terms across from it over the third.
+        val x = when (unknown[0]) {
+            0 -> b!! * c!! / d!!
+            1 -> a!! * d!! / c!!
+            2 -> a!! * d!! / b!!
+            else -> b!! * c!! / a!!
+        }
+        if (!x.isFinite()) return null
+        return x to echo(terms)
+    }
+
+    private fun echo(t: List<String>): String {
+        val shown = t.map { if (it.first() in "xX?") "x" else it }
+        return "${shown[0]} : ${shown[1]} :: ${shown[2]} : ${shown[3]}"
     }
 
     private fun looksMathematical(input: String): Boolean {
