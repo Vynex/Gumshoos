@@ -100,7 +100,7 @@ Check **Manage apps** in settings, where apps can be hidden. If you installed it
 ./gradlew assembleDebug
 ```
 
-The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. The debug build installs alongside a release build.
+The APK is written to `app/build/outputs/apk/debug/gumshoos-<version>-debug.apk`. The debug build installs alongside a release build.
 
 Before sending a change, run the build, lint and unit tests together, since `assembleDebug` alone doesn't run lint:
 

@@ -14,7 +14,7 @@ architectural decision below follows from it.
 ## Commands
 
 ```bash
-./gradlew assembleDebug                 # APK -> app/build/outputs/apk/debug/app-debug.apk
+./gradlew assembleDebug                 # APK -> app/build/outputs/apk/debug/gumshoos-<version>-debug.apk
 ./gradlew lintDebug                     # see warning below
 ./gradlew testDebugUnitTest             # JVM unit tests
 ./gradlew installDebug                  # requires a connected device
@@ -38,8 +38,8 @@ icon out of the APK entirely, with a green build and no warning — every densit
 the legacy `ic_launcher.png`. Caught only by listing the APK's contents. A build succeeding says
 nothing about a renamed resource folder having been picked up.
 
-**Release builds are signed and minified.** `assembleRelease` emits `app-release.apk` — if it ever
-emits `app-release-*unsigned*.apk`, signing silently degraded and the build printed a warning saying
+**Release builds are signed and minified.** `assembleRelease` emits `gumshoos-<version>-release.apk` — if it ever
+emits `gumshoos-<version>-release-unsigned.apk`, signing silently degraded and the build printed a warning saying
 so at configure time. `lintVitalRelease` runs as part of it, so the `NewApi` class of crash is
 covered on that path too.
 

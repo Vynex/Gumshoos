@@ -101,6 +101,11 @@ android {
     // kotlinCompilerExtensionVersion is ignored.
 }
 
+// APKs come out as gumshoos-<versionName>-<buildType>.apk rather than app-<buildType>.apk, so a file
+// attached to a GitHub release says which version it is. AGP names the file archivesName-variant;
+// versionName is read from defaultConfig, so the debug "-debug" suffix does not double up.
+base.archivesName.set("gumshoos-${android.defaultConfig.versionName}")
+
 dependencies {
 
     implementation(libs.androidx.core.ktx)
