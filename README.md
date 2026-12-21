@@ -10,6 +10,10 @@
 
 It is Nova Launcher's home-screen search, without having to use Nova. Tap a widget, a tile or an icon and a card appears over whatever you are doing. Type a few letters to find an app, a contact, a calculation, or a web search. The window is already there, waiting, so it opens without the pause of launching an activity.
 
+<p align="center">
+  <img src="docs/screenshots/window_1.jpeg" alt="The search window showing the Frequent tab and a grid of apps" width="480">
+</p>
+
 ## Features
 
 - **Opens instantly.** The window is created once and kept in memory, so showing it is a visibility change rather than an app launch. Everything slow, such as the app index, icons, contacts and usage history, is loaded in advance.
@@ -24,6 +28,20 @@ It is Nova Launcher's home-screen search, without having to use Nova. Tap a widg
 ### Widgets
 
 Three home-screen widgets, each with its own settings screen: a wide search bar, a compact **Finder** pill (two or three cells wide), and a plain app icon. The bar can carry action icons (Gemini, Voice Search, today's date, the weather, Lens), and every widget can change its colours, opacity, corners, outline, shadow and margins.
+
+<p align="center">
+  <img src="docs/screenshots/widget_3.jpeg" alt="The Finder widget on a home screen" width="420">
+  <img src="docs/screenshots/widget_1.jpeg" alt="The search bar widget with Gemini and voice search actions" width="420">
+  <img src="docs/screenshots/widget_2.jpeg" alt="The app icon widget sitting among other dock icons" width="420">
+</p>
+
+### Settings
+
+<p align="center">
+  <img src="docs/screenshots/settings_1.jpeg" alt="The settings home screen" width="250">
+  <img src="docs/screenshots/settings_2.jpeg" alt="The Permissions screen" width="250">
+  <img src="docs/screenshots/settings_3.jpeg" alt="The Providers screen" width="250">
+</p>
 
 ## Installation
 
